@@ -3,4 +3,5 @@ cgi-bin
 _Poubelle
 install-local.json
 Lora.code-workspace
+/deploy.config.ps1
 .venv/

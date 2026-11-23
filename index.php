@@ -106,8 +106,19 @@ header('Expires: 0');
                     easyCodecParams.set('sensor', params.get('sensor'));
                 }
 
-                var query = easyCodecParams.toString();
-                return toolRoutes.EasyCodec.src + (query ? '?' + query : '');
+                var targetUrl = new URL(toolRoutes.EasyCodec.src, window.location.href);
+                targetUrl.search = easyCodecParams.toString();
+                var configuration = GetSharedConfigurationToken();
+                if (configuration) {
+                    targetUrl.hash = 'config=' + encodeURIComponent(configuration);
+                }
+                return targetUrl.href;
+            }
+
+            function GetSharedConfigurationToken() {
+                var token = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('config');
+                if (!token || token.length > 100000 || !/^v1\.[A-Za-z0-9_-]+$/.test(token)) return '';
+                return token;
             }
 
             function GetToolId(params) {
@@ -148,6 +159,12 @@ header('Expires: 0');
                 var targetUrl = new URL('/Lora/', window.location.origin);
                 targetUrl.searchParams.set('tool', 'easy-codec');
                 targetUrl.searchParams.set('sensor', sensor);
+                var configuration = typeof event.data.configuration === 'string'
+                    ? event.data.configuration.trim()
+                    : GetSharedConfigurationToken();
+                if (configuration && configuration.length <= 100000 && /^v1\.[A-Za-z0-9_-]+$/.test(configuration)) {
+                    targetUrl.hash = 'config=' + encodeURIComponent(configuration);
+                }
                 window.history.replaceState(null, '', targetUrl.href);
             }
 
