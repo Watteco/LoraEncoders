@@ -20,7 +20,7 @@ header('Expires: 0');
                 Decoders: { slug: 'decoders', src: 'Decoders/index.php' },
                 JSONTohexFrame: { slug: 'json-to-hex', src: 'LoraEncoder/JSONTohexFrame.php' },
                 Encoders: { slug: 'encoder-assistant', src: 'LoraEncoder/index.php' },
-                EasyCodec: { slug: 'easy-codec', src: 'https://lora.watteco.fr/EasyCodec/tabs/downlink' }
+                EasyCodec: { slug: 'easy-codec', src: 'https://support.watteco.com/Tools/EasyCodec/tabs/downlink' }
             };
 
             function TabSelect(id) {
