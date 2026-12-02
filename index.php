@@ -213,7 +213,7 @@ header('Expires: 0');
 			</ul>
 		</div>
 		<div id="wrapper">
-            <iframe name="iframe_a" title="Iframe container" src="Decoders/index.php"></iframe>
+            <iframe name="iframe_a" title="Iframe container" src="Decoders/index.php" allow="clipboard-write https://support.watteco.com"></iframe>
         </div>
     </BODY>
 </HTML>
